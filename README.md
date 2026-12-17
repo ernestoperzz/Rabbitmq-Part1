@@ -24,3 +24,18 @@ It pauses that function and runs other tasks. When the response comes back, the 
 ### Audit Subscriber
 order.# matches order.created.online, but order.* doesn't.
 lab8.audit is also bound to payment.#, and lab8.orders isn't.
+
+### 1. Two consumers sharing one queue vs two queues on a fanout exchange
+Consumers on one queue share the message and then with two queues, each gets its own copy.
+
+### 2. What happened when Analytics was stopped?
+It's Ready count increased, and Notification kept working.
+
+### 3. order.* vs order.#
+* matches exactly one word and # matches zero or more. order.created.online matches order.# but not order.*.
+
+### 4. Why did event_listener.py work for different queues?
+The queue name is passed, so the code will remain the same.
+
+### 5. What is a poison message, and why does dead lettering need a configured route?
+It is a message that keeps failing when its being processed. RabbitMQ doesn't create a dead-letter queue automatically, so the route has to be made.
